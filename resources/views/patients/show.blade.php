@@ -19,12 +19,40 @@
             <a href="{{ route('patients.index') }}" class="px-4 py-2 border rounded">Back to list</a>
         </div>
     </div>
+@if (session('success'))
+    <div class="mb-4 p-3 rounded bg-green-100 text-green-800">
+        {{ session('success') }}
+    </div>
+@endif
 
-    @if (session('success'))
-        <div class="mb-4 p-3 rounded bg-green-100 text-green-800">
-            {{ session('success') }}
-        </div>
+@if (session('error'))
+    <div class="mb-4 p-3 rounded bg-red-100 text-red-800">
+        {{ session('error') }}
+    </div>
+@endif
+
+<div class="mb-6 p-4 border rounded bg-gray-50 flex items-center justify-between">
+    <div>
+        <p class="text-sm text-gray-500">Check-in status</p>
+        @if ($patient->check_in_status === 'checked_in')
+            <p class="font-semibold text-green-700">
+                Checked in at {{ $patient->checked_in_at->format('d M Y, H:i') }}
+            </p>
+        @else
+            <p class="font-semibold text-gray-700">Not checked in</p>
+        @endif
+    </div>
+
+    @if ($patient->check_in_status !== 'checked_in')
+        <form method="POST" action="{{ route('patients.check-in', $patient) }}">
+            @csrf
+            <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-semibold px-4 py-2 rounded">
+                Check in
+            </button>
+        </form>
     @endif
+</div>
+   
 
     <h2 class="text-lg font-semibold mb-2">Personal details</h2>
     <dl class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">

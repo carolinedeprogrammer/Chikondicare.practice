@@ -61,4 +61,30 @@ class PatientController extends Controller
             ->route('patients.show', $patient)
             ->with('success', 'Patient details updated.');
     }
+
+    public function checkIn(Patient $patient)
+    {
+        if ($patient->check_in_status === 'checked_in') {
+            return redirect()
+                ->route('patients.show', $patient)
+                ->with('error', 'This patient is already checked in.');
+        }
+
+        $patient->check_in_status = 'checked_in';
+        $patient->checked_in_at = now();
+        $patient->save();
+
+        return redirect()
+            ->route('patients.show', $patient)
+            ->with('success', 'Patient checked in at ' . $patient->checked_in_at->format('H:i') . '.');
+    }
+
+    public function checkedIn()
+    {
+        $patients = Patient::where('check_in_status', 'checked_in')
+            ->orderBy('checked_in_at')
+            ->get();
+
+        return view('patients.checked-in', compact('patients'));
+    }
 }
