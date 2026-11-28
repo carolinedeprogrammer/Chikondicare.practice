@@ -40,7 +40,9 @@
                 @forelse ($patients as $patient)
                     <tr class="border-b">
                         <td class="p-2 font-mono">{{ $patient->patient_number }}</td>
-                        <td class="p-2">{{ $patient->full_name }}</td>
+                        <td class="p-2">
+    <a href="{{ route('patients.show', $patient) }}" class="text-blue-600 hover:underline">{{ $patient->full_name }}</a>
+</td>
                         <td class="p-2">{{ $patient->gender }}</td>
                         <td class="p-2">{{ $patient->phone }}</td>
                         <td class="p-2">{{ $patient->created_at->format('d M Y') }}</td>
