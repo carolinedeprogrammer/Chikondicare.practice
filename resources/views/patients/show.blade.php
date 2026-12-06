@@ -36,6 +36,37 @@
         <p class="text-sm text-gray-500">Check-in status</p>
         @if ($patient->check_in_status === 'checked_in')
             <p class="font-semibold text-green-700">
+                Checked in at {{ $patient->checked_in_at->format('d M Y, H:i') }} (waiting)
+            </p>
+        @elseif ($patient->check_in_status === 'completed')
+            <p class="font-semibold text-blue-700">
+                Attended (checked in at {{ $patient->checked_in_at->format('d M Y, H:i') }})
+            </p>
+        @else
+            <p class="font-semibold text-gray-700">Not checked in</p>
+        @endif
+    </div>
+
+    @if ($patient->check_in_status === 'checked_in')
+        <form method="POST" action="{{ route('patients.attended', $patient) }}">
+            @csrf
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded">
+                Mark as attended
+            </button>
+        </form>
+    @elseif ($patient->check_in_status !== 'completed')
+        <form method="POST" action="{{ route('patients.check-in', $patient) }}">
+            @csrf
+            <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-semibold px-4 py-2 rounded">
+                Check in
+            </button>
+        </form>
+    @endif
+</div>
+    <div>
+        <p class="text-sm text-gray-500">Check-in status</p>
+        @if ($patient->check_in_status === 'checked_in')
+            <p class="font-semibold text-green-700">
                 Checked in at {{ $patient->checked_in_at->format('d M Y, H:i') }}
             </p>
         @else

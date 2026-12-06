@@ -87,4 +87,19 @@ class PatientController extends Controller
 
         return view('patients.checked-in', compact('patients'));
     }
+    public function markAttended(Patient $patient)
+{
+    if ($patient->check_in_status !== 'checked_in') {
+        return redirect()
+            ->route('patients.show', $patient)
+            ->with('error', 'Only a checked-in patient can be marked as attended.');
+    }
+
+    $patient->check_in_status = 'completed';
+    $patient->save();
+
+    return redirect()
+        ->route('patients.show', $patient)
+        ->with('success', 'Patient marked as attended.');
+}
 }
